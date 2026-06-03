@@ -1,0 +1,70 @@
+{
+  "trace_id": "trace_001",
+  "events": [
+    {
+      "metadata": {
+        "trace_id": "trace_001",
+        "timestamp": "2026-06-01T20:10:31.623470"
+      },
+      "event_type": "retrieval",
+      "event_id": "event_001",
+      "parent_event_id": null,
+      "model_name": "retrieval_system",
+      "input_data": {
+        "query": "payment outage investigation"
+      },
+      "retrieved_context": [
+        "Previous cache outage incident",
+        "Historical DB latency incident"
+      ],
+      "output_data": {
+        "documents_retrieved": 2
+      },
+      "latency_ms": 120
+    },
+    {
+      "metadata": {
+        "trace_id": "trace_001",
+        "timestamp": "2026-06-01T20:10:31.623470"
+      },
+      "event_type": "tool_call",
+      "event_id": "event_002",
+      "parent_event_id": "event_001",
+      "model_name": "monitoring_tool",
+      "input_data": {
+        "tool": "get_database_metrics"
+      },
+      "retrieved_context": [],
+      "output_data": {
+        "db_connections": "exhausted",
+        "cpu_usage": "92%"
+      },
+      "latency_ms": 80
+    },
+    {
+      "metadata": {
+        "trace_id": "trace_001",
+        "timestamp": "2026-06-01T20:10:31.623470"
+      },
+      "event_type": "model_inference",
+      "event_id": "event_003",
+      "parent_event_id": "event_002",
+      "model_name": "gpt-4",
+      "input_data": {
+        "logs": [
+          "10:01 DB latency spike",
+          "10:03 Cache restart",
+          "10:04 Payment failures begin"
+        ]
+      },
+      "retrieved_context": [
+        "Previous cache outage incident"
+      ],
+      "output_data": {
+        "predicted_root_cause": "cache failure",
+        "confidence": 0.62
+      },
+      "latency_ms": 1800
+    }
+  ]
+}

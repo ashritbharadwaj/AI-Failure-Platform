@@ -1,0 +1,8 @@
+{
+  "trace_id": "trace_001",
+  "evaluation_mode": "ground_truth",
+  "is_correct": false,
+  "confidence_score": 0.82,
+  "failure_type": "incorrect_causal_attribution",
+  "evaluation_notes": "Synthetic benchmark evaluation."
+}
